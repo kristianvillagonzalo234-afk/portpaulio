@@ -129,7 +129,7 @@ tools: ["After Effects", "Photoshop"],
         { name: "Kate",     role: "Creative Director, Sound Designer", photo: "images/kate.jpg" },
         { name: "Sheree",   role: "Curatorial Director", photo: "images/sheree.jpg" },
         { name: "Klint",    role: "Digital Illustrator, Storyboard Artist", photo: "images/klint.jpg" },
-        { name: "Isaiah",   role: "Camera Operator II, Photographer", photo: "images/Isaiah.jpg" }
+        { name: "Isaiah",   role: "Camera Operator II, Photographer", photo: "images/isaiah.jpg" }
       ],
       tools: ["Premiere Pro", "DaVinci Resolve"],
       type: "video", 
