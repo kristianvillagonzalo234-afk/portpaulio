@@ -346,10 +346,10 @@ function showSlide(k) {
       (D.toolkit || []).map((s) => [s.name.toLowerCase(), s.icon])
     );
     const extraIcons = {
-      maya: 'assets/images/maya.png',
-      indesign: 'assets/images/indesign.svg',
-      animate: 'assets/images/animate.svg',
-      ibis: 'assets/images/ibis.svg'
+      maya: 'images/maya.png',
+      indesign: 'images/indesign.svg',
+      animate: 'images/animate.svg',
+      ibis: 'images/ibis.svg'
     };
 
     if (toolsList.length) {
