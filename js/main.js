@@ -305,40 +305,44 @@ function showSlide(k) {
     $('#dT').textContent = p.title;
     $('#dD').textContent = p.desc || '';
 
-    const dCollabs = $('#dCollabs');
-    const collabs = p.collaborators || [];
-    if (dCollabs) {
-      if (collabs.length) {
-        dCollabs.hidden = false;
-        const label = Object.assign(document.createElement('span'), {
-          className: 'mono collabs-label',
-          textContent: p.collaboratorsLabel || 'Collaborators'
-        });
-        const row = Object.assign(document.createElement('div'), {
-          className: 'collabs-row'
-        });
-        row.replaceChildren(...collabs.map((c) => {
-          const item = document.createElement(safe(c.url) ? 'a' : 'div');
-          item.className = 'collab';
-          if (safe(c.url)) {
-            item.href = safe(c.url);
-            item.target = '_blank';
-            item.rel = 'noopener noreferrer';
-          }
-          const initials = (c.name || '?').slice(0, 2).toUpperCase();
-          const avatar = safe(c.photo)
-            ? `<img src="${esc(safe(c.photo))}" alt="${esc(c.name)}">`
-            : `<span class="collab-av mono">${esc(initials)}</span>`;
-          const role = c.role ? `<span class="collab-role">${esc(c.role)}</span>` : '';
-          item.innerHTML = `${avatar}<span class="collab-name">${esc(c.name)}</span>${role}`;
-          return item;
-        }));
-        dCollabs.replaceChildren(label, row);
-      } else {
-        dCollabs.hidden = true;
-        dCollabs.replaceChildren();
+const renderGroup = (id, list, labelText) => {
+      const el = $(id);
+      if (!el) return;
+      if (!list || !list.length) {
+        el.hidden = true;
+        el.replaceChildren();
+        return;
       }
-    }
+      el.hidden = false;
+      const label = Object.assign(document.createElement('span'), {
+        className: 'mono collabs-label',
+        textContent: labelText
+      });
+      const row = Object.assign(document.createElement('div'), {
+        className: 'collabs-row'
+      });
+      row.replaceChildren(...list.map((c) => {
+        const item = document.createElement(safe(c.url) ? 'a' : 'div');
+        item.className = 'collab';
+        if (safe(c.url)) {
+          item.href = safe(c.url);
+          item.target = '_blank';
+          item.rel = 'noopener noreferrer';
+        }
+        const initials = (c.name || '?').slice(0, 2).toUpperCase();
+        const avatar = safe(c.photo)
+          ? `<img src="${esc(safe(c.photo))}" alt="${esc(c.name)}">`
+          : `<span class="collab-av mono">${esc(initials)}</span>`;
+const role = c.role ? `<span class="collab-role">${esc(c.role).replace(/\n/g, '<br>')}</span>` : '';
+        item.innerHTML = `${avatar}<span class="collab-name">${esc(c.name)}</span>${role}`;
+        return item;
+      }));
+      el.replaceChildren(label, row);
+    };
+
+    renderGroup('#dCollabs', p.collaborators, p.collaboratorsLabel || 'Collaborators');
+    renderGroup('#dCast', p.cast, 'Cast');
+    renderGroup('#dCrew', p.crew, 'Crew');
 
     const dTools = $('#dTools');
     const toolsList = p.tools || [];
